@@ -307,3 +307,22 @@
     -fx-text-fill: #B23A48;
     -fx-font-weight: bold;
 }
+
+/* ---------- Gráfico do relatório de vendas ---------- */
+
+.grafico-vendas .chart-bar {
+    -fx-bar-fill: -rosa;
+    -fx-background-radius: 4 4 0 0;
+}
+
+.grafico-vendas .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.grafico-vendas .chart-horizontal-grid-lines {
+    -fx-stroke: -borda;
+}
+
+.grafico-vendas .axis {
+    -fx-tick-label-fill: -texto-suave;
+}

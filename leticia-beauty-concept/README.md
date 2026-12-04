@@ -53,11 +53,21 @@ No IntelliJ: **File → Open** na pasta do `pom.xml`, SDK 21, e rode a configura
 
 ## 5. Como gerar o executável / instalador
 
-```bat
-scripts\jpackage.bat              REM pasta target\app\LeticiaBeautyConcept com o .exe (sem WiX)
-scripts\jpackage.bat instalador   REM instalador target\installer\LeticiaBeautyConcept-1.0.0.exe (precisa do WiX 3.x)
-```
-Linux/macOS: `scripts/jpackage.sh`.
+| Arquivo (duplo clique no Windows) | Gera | Precisa de |
+|---|---|---|
+| `GERAR_INSTALADOR.bat` | **`target\installer\LeticiaBeautyConcept-Setup-1.0.0.exe`**: instalador com assistente em português, atalhos, backup diário e desinstalação pelo Windows | [Inno Setup 7 ou 6.3](https://jrsoftware.org/isdl.php) (gratuito). Sem ele, gera o instalador em `.zip` |
+| `GERAR_EXECUTAVEL.bat` | `target\app\LeticiaBeautyConcept\` (pasta com o `.exe`) e `target\LeticiaBeautyConcept-Instalador.zip` (pasta + `instalar.bat`) | nada além do JDK 21 e do Maven (os do IntelliJ servem) |
+
+Os scripts encontram sozinhos o JDK 21 baixado pelo IntelliJ (`%USERPROFILE%\.jdks`) e o Maven que vem dentro do IntelliJ.
+
+- **Setup.exe:** a parceira dá dois cliques e segue o assistente (não precisa de administrador; instala em `%LOCALAPPDATA%\Programs`). Desinstala por *Configurações → Aplicativos*.
+- **Instalador .zip:** a parceira extrai o `.zip` e dá dois cliques em `instalar.bat` (copia o programa, cria atalhos na área de trabalho e no menu Iniciar e agenda o backup). Para remover: menu Iniciar → *Desinstalar Leticia Beauty Concept*.
+- Reinstalar/atualizar **não apaga os dados** (ficam em `%USERPROFILE%\.bellagestao`).
+- Como o instalador não tem assinatura digital, o Windows pode mostrar "O Windows protegeu o computador": *Mais informações → Executar assim mesmo*.
+- Opcional: `scripts\jpackage.bat instalador` gera um `.exe` pelo próprio jpackage (exige WiX Toolset 3.x). Linux/macOS: `scripts/jpackage.sh`.
+
+**Sem instalar nada (GitHub Actions):** com o projeto no GitHub, abra *Actions → Executavel Windows → Run workflow* e baixe
+o `LeticiaBeautyConcept-Setup` em *Artifacts*.
 
 ## 6. Como fazer backup
 

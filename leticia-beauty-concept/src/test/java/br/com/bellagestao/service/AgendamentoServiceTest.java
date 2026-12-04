@@ -1,7 +1,10 @@
 package br.com.bellagestao.service;
 
+import br.com.bellagestao.model.Agendamento;
+import br.com.bellagestao.model.Cliente;
 import br.com.bellagestao.model.Profissional;
 import br.com.bellagestao.model.Servico;
+import br.com.bellagestao.repository.AgendamentoRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

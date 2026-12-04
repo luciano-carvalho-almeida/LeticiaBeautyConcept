@@ -1,0 +1,12 @@
+LETICIA BEAUTY CONCEPT - COMO INSTALAR
+======================================
+
+1. Clique com o botao direito no arquivo .zip e escolha "Extrair tudo".
+2. Abra a pasta extraida e de dois cliques em "instalar.bat".
+3. Se o Windows mostrar "O Windows protegeu o computador":
+   clique em "Mais informacoes" e depois em "Executar assim mesmo".
+4. Pronto: abra o sistema pelo atalho "Leticia Beauty Concept" na area de trabalho.
+
+- Nao precisa instalar Java nem banco de dados: tudo ja vem junto.
+- Os dados ficam em C:\Users\<seu usuario>\.bellagestao (reinstalar NAO apaga os dados).
+- Backup automatico todos os dias as 23:00, alem do botao "Fazer backup" no sistema.

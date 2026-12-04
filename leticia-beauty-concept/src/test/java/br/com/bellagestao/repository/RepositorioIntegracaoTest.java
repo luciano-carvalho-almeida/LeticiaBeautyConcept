@@ -1,8 +1,12 @@
 package br.com.bellagestao.repository;
 
 import br.com.bellagestao.config.JPAUtil;
+import br.com.bellagestao.model.Categoria;
+import br.com.bellagestao.model.Cliente;
 import br.com.bellagestao.model.NegocioException;
 import br.com.bellagestao.model.Produto;
+import br.com.bellagestao.service.CategoriaService;
+import br.com.bellagestao.service.ClienteService;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Test;
 

@@ -1,5 +1,6 @@
 package br.com.bellagestao.service;
 
+import br.com.bellagestao.model.Categoria;
 import br.com.bellagestao.model.FormaPagamento;
 import br.com.bellagestao.model.Produto;
 import br.com.bellagestao.model.Venda;

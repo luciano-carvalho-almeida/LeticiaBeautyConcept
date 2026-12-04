@@ -1,0 +1,56 @@
+# Gera o executavel Windows na nuvem do GitHub (sem instalar nada no seu computador).
+# Como usar: envie o projeto para o GitHub -> aba "Actions" -> "Executavel Windows" -> "Run workflow".
+# Ao terminar, baixe em "Artifacts": LeticiaBeautyConcept-Setup (instalador .exe) e o instalador em .zip.
+name: Executavel Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Testes e JAR
+        run: mvn -B clean package
+
+      - name: Pasta com o .exe (app-image)
+        shell: cmd
+        run: |
+          mkdir target\jpackage-input
+          copy target\bellagestao-1.0.0-fat.jar target\jpackage-input\
+          jpackage --type app-image --name LeticiaBeautyConcept --app-version 1.0.0 --input target\jpackage-input --main-jar bellagestao-1.0.0-fat.jar --main-class br.com.bellagestao.Launcher --icon src\main\resources\images\logo.ico --dest target\app --vendor "UNIFAN - Engenharia de Software" --java-options "-Dfile.encoding=UTF-8"
+
+      - name: Instalador Setup.exe (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Q scripts\instalador.iss
+
+      - name: Instalador .zip (instalar.bat)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory target\instalador-zip | Out-Null
+          Copy-Item -Recurse target\app\LeticiaBeautyConcept target\instalador-zip\
+          Copy-Item scripts\instalador\* target\instalador-zip\
+          Compress-Archive -Path target\instalador-zip\* -DestinationPath target\LeticiaBeautyConcept-Instalador.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LeticiaBeautyConcept-instalador-zip
+          path: target/LeticiaBeautyConcept-Instalador.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LeticiaBeautyConcept-Setup
+          path: target/installer/LeticiaBeautyConcept-Setup-1.0.0.exe

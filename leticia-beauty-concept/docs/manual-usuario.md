@@ -22,10 +22,12 @@ Relatório de vendas, Fazer backup, Restaurar backup* e *Sair*.
 
 ## 2. Primeiros passos
 
-1. Dê dois cliques no atalho **Letícia Beauty Concept** (área de trabalho ou menu Iniciar),
-   ou abra `LeticiaBeautyConcept.exe` na pasta do programa.
-2. Na primeira vez o sistema já cadastra as categorias de produtos, cinco serviços comuns e a profissional Letícia.
-3. Antes de tudo, vá em **Agendamentos → Profissionais** e corrija os dados da Letícia (CPF, telefone).
+1. **Instalação (uma vez só):** dê dois cliques em `LeticiaBeautyConcept-Setup-1.0.0.exe` e clique em *Avançar* até *Concluir*
+   (ou, se recebeu o `.zip`, extraia e dê dois cliques em `instalar.bat`). Se aparecer "O Windows protegeu o computador",
+   clique em *Mais informações → Executar assim mesmo*.
+2. Dê dois cliques no atalho **Letícia Beauty Concept** (área de trabalho ou menu Iniciar).
+3. Na primeira vez o sistema já cadastra as categorias de produtos, cinco serviços comuns e a profissional Letícia.
+4. Antes de tudo, vá em **Agendamentos → Profissionais** e corrija os dados da Letícia (CPF, telefone).
 
 ## 3. Tela Dashboard
 

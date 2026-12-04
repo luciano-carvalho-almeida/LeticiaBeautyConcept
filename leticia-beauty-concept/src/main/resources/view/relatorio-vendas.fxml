@@ -18,7 +18,7 @@
 
 <ScrollPane fitToWidth="true" styleClass="scroll-limpo" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.RelatorioVendasController">
    <content>
-      <VBox spacing="12.0">
+      <VBox spacing="10.0">
          <children>
             <!-- Período -->
             <FlowPane alignment="CENTER_LEFT" hgap="8.0" styleClass="card" vgap="8.0">
@@ -81,7 +81,7 @@
             <VBox spacing="6.0" styleClass="card">
                <children>
                   <Label fx:id="lblTituloGrafico" styleClass="titulo-secao" text="Faturamento por dia" />
-                  <BarChart fx:id="graficoDias" animated="false" legendVisible="false" prefHeight="240.0">
+                  <BarChart fx:id="graficoDias" animated="false" legendVisible="false" minHeight="150.0" prefHeight="190.0" styleClass="grafico-vendas" verticalGridLinesVisible="false">
                      <xAxis>
                         <CategoryAxis side="BOTTOM" />
                      </xAxis>
@@ -96,7 +96,7 @@
                   <VBox spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="titulo-secao" text="Por forma de pagamento" />
-                        <TableView fx:id="tabPagamento" prefHeight="220.0">
+                        <TableView fx:id="tabPagamento" minHeight="120.0" prefHeight="170.0">
                            <columns>
                               <TableColumn fx:id="tabPagamentoDesc" prefWidth="170.0" text="Forma de pagamento" />
                               <TableColumn fx:id="tabPagamentoQtd" prefWidth="70.0" text="Vendas" />
@@ -112,7 +112,7 @@
                   <VBox spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="titulo-secao" text="Produtos mais vendidos" />
-                        <TableView fx:id="tabProdutos" prefHeight="220.0">
+                        <TableView fx:id="tabProdutos" minHeight="120.0" prefHeight="170.0">
                            <columns>
                               <TableColumn fx:id="tabProdutosDesc" prefWidth="170.0" text="Produto" />
                               <TableColumn fx:id="tabProdutosQtd" prefWidth="70.0" text="Qtd" />
@@ -132,7 +132,7 @@
                   <VBox spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="titulo-secao" text="Melhores clientes" />
-                        <TableView fx:id="tabClientes" prefHeight="220.0">
+                        <TableView fx:id="tabClientes" minHeight="120.0" prefHeight="170.0">
                            <columns>
                               <TableColumn fx:id="tabClientesDesc" prefWidth="170.0" text="Cliente" />
                               <TableColumn fx:id="tabClientesQtd" prefWidth="70.0" text="Compras" />
@@ -148,7 +148,7 @@
                   <VBox spacing="6.0" styleClass="card" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="titulo-secao" text="Vendas por dia" />
-                        <TableView fx:id="tabDias" prefHeight="220.0">
+                        <TableView fx:id="tabDias" minHeight="120.0" prefHeight="170.0">
                            <columns>
                               <TableColumn fx:id="tabDiasDesc" prefWidth="170.0" text="Dia" />
                               <TableColumn fx:id="tabDiasQtd" prefWidth="70.0" text="Vendas" />

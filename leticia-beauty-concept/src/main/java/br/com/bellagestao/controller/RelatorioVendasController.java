@@ -12,9 +12,13 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+import java.math.BigDecimal;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Relatório de vendas do período: indicadores, gráfico por dia, formas de pagamento,
@@ -63,12 +67,17 @@ public class RelatorioVendasController {
     private final RelatorioService relatorioService = new RelatorioService();
     private ResumoVendas resumo;
 
+    private static final int MAX_DIAS_COMPLETOS = 62;
+    private static final double LARGURA_MAX_BARRA = 40;
+
     @FXML
     private void initialize() {
         configurar(tabPagamento, tabPagamentoDesc, tabPagamentoQtd, tabPagamentoValor, tabPagamentoPerc);
         configurar(tabProdutos, tabProdutosDesc, tabProdutosQtd, tabProdutosValor, tabProdutosPerc);
         configurar(tabClientes, tabClientesDesc, tabClientesQtd, tabClientesValor, tabClientesPerc);
         configurar(tabDias, tabDiasDesc, tabDiasQtd, tabDiasValor, tabDiasPerc);
+        graficoDias.setBarGap(0);
+        graficoDias.widthProperty().addListener((o, antes, agora) -> ajustarLarguraBarras());
         esteMes();
     }
 
@@ -98,11 +107,7 @@ public class RelatorioVendasController {
             Tabelas.atualizar(tabClientes, resumo.melhoresClientes());
             Tabelas.atualizar(tabDias, resumo.porDia());
 
-            XYChart.Series<String, Number> serie = new XYChart.Series<>();
-            for (ResumoVendas.Linha dia : resumo.porDia()) {
-                serie.getData().add(new XYChart.Data<>(dia.descricao().substring(0, 5), dia.valor()));
-            }
-            graficoDias.getData().setAll(serie);
+            montarGrafico();
             lblTituloGrafico.setText("Faturamento por dia (" + Formatador.data(resumo.inicio())
                     + " a " + Formatador.data(resumo.fim()) + ")");
             lblRodape.setText("Gerado em " + Formatador.dataHora(LocalDateTime.now())
@@ -110,6 +115,38 @@ public class RelatorioVendasController {
         } catch (Exception e) {
             Alertas.erro(e);
         }
+    }
+
+    /**
+     * Uma barra por dia. Em períodos de até 2 meses mostra também os dias sem venda (valor zero),
+     * para o gráfico ficar proporcional; em períodos maiores, só os dias com venda.
+     */
+    private void montarGrafico() {
+        Map<String, BigDecimal> valores = new LinkedHashMap<>();
+        for (ResumoVendas.Linha dia : resumo.porDia()) {
+            valores.put(dia.descricao(), dia.valor());
+        }
+        XYChart.Series<String, Number> serie = new XYChart.Series<>();
+        if (ChronoUnit.DAYS.between(resumo.inicio(), resumo.fim()) <= MAX_DIAS_COMPLETOS) {
+            for (LocalDate d = resumo.inicio(); !d.isAfter(resumo.fim()); d = d.plusDays(1)) {
+                String chave = Formatador.data(d);
+                serie.getData().add(new XYChart.Data<>(chave.substring(0, 5), valores.getOrDefault(chave, BigDecimal.ZERO)));
+            }
+        } else {
+            valores.forEach((dia, valor) -> serie.getData().add(new XYChart.Data<>(dia.substring(0, 5), valor)));
+        }
+        graficoDias.getData().setAll(serie);
+        ajustarLarguraBarras();
+    }
+
+    /** Limita a largura de cada barra: com poucos dias o JavaFX esticaria a barra por toda a largura. */
+    private void ajustarLarguraBarras() {
+        int barras = graficoDias.getData().isEmpty() ? 0 : graficoDias.getData().get(0).getData().size();
+        if (barras == 0 || graficoDias.getWidth() <= 0) {
+            return;
+        }
+        double larguraCategoria = (graficoDias.getWidth() - 80) / barras; // 80 px ~ eixo Y e margens
+        graficoDias.setCategoryGap(Math.max(2, larguraCategoria - LARGURA_MAX_BARRA));
     }
 
     @FXML

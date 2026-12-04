@@ -2,7 +2,7 @@
 # Gera o executável (Linux/macOS) - pasta com o programa e o Java embutido.
 set -e
 cd "$(dirname "$0")/.."
-mvn -q clean package -DskipTests
+mvn -q clean package -Dmaven.test.skip=true
 JAR=bellagestao-1.0.0-fat.jar
 rm -rf target/jpackage-input && mkdir -p target/jpackage-input
 cp "target/$JAR" target/jpackage-input/
