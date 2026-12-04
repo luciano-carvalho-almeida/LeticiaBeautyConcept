@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="460.0" spacing="10.0" styleClass="raiz" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.AgendamentoFormController">
+   <padding>
+      <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+   </padding>
+   <children>
+      <Label fx:id="lblTitulo" styleClass="titulo-secao" text="Novo agendamento" />
+      <VBox spacing="6.0" styleClass="card">
+         <children>
+               <Label styleClass="label-campo" text="Cliente *" />
+               <ComboBox fx:id="cbCliente" maxWidth="1.7976931348623157E308" promptText="Selecione o cliente" />
+               <Label styleClass="label-campo" text="Serviço *" />
+               <ComboBox fx:id="cbServico" maxWidth="1.7976931348623157E308" promptText="Selecione o serviço" />
+               <Label styleClass="label-campo" text="Profissional *" />
+               <ComboBox fx:id="cbProfissional" maxWidth="1.7976931348623157E308" promptText="Selecione a profissional" />
+               <HBox spacing="10.0">
+                  <children>
+                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <children>
+                        <Label styleClass="label-campo" text="Data *" />
+                        <DatePicker fx:id="dpData" maxWidth="1.7976931348623157E308" promptText="dd/mm/aaaa" />
+                        </children>
+                     </VBox>
+                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <children>
+                        <Label styleClass="label-campo" text="Horário livre *" />
+                        <ComboBox fx:id="cbHorario" maxWidth="1.7976931348623157E308" promptText="--:--" />
+                        </children>
+                     </VBox>
+                  </children>
+               </HBox>
+               <Label fx:id="lblDisponibilidade" styleClass="label-info" text="Escolha serviço, profissional e data para ver os horários livres." wrapText="true" />
+               <Label styleClass="label-campo" text="Observação" />
+               <TextField fx:id="txtObservacao" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <children>
+            <Label styleClass="label-info" text="Expediente: 08:00 às 20:00" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" cancelButton="true" mnemonicParsing="false" onAction="#cancelar" styleClass="botao-secundario" text="Cancelar" />
+            <Button minWidth="-Infinity" defaultButton="true" mnemonicParsing="false" onAction="#salvar" styleClass="botao-primario" text="Marcar horário" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
