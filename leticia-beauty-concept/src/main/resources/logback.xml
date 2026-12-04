@@ -1,0 +1,25 @@
+<configuration>
+    <!-- Log em arquivo: <pasta do usuário>/.bellagestao/logs/app.log (guarda 30 dias) -->
+    <appender name="ARQ" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${user.home}/.bellagestao/logs/app.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>${user.home}/.bellagestao/logs/app.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <charset>UTF-8</charset>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <appender name="CON" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %-5level %logger{20} - %msg%n</pattern>
+        </encoder>
+    </appender>
+    <logger name="org.hibernate" level="WARN"/>
+    <logger name="br.com.bellagestao" level="DEBUG"/>
+    <root level="INFO">
+        <appender-ref ref="ARQ"/>
+        <appender-ref ref="CON"/>
+    </root>
+</configuration>

@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+out/
+*.backup
+# configuração local com senha do banco do parceiro
+/database.properties
+
+# dados locais do sistema
+.bellagestao/
+*.mv.db
+*.trace.db

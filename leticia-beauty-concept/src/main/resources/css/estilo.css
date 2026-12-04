@@ -1,0 +1,309 @@
+/* =========================================================
+   Letícia Beauty Concept - tema simples (JavaFX CSS)
+   Rosa queimado, rosa claro, bege, branco e dourado
+   ========================================================= */
+
+.root {
+    -rosa: #B5667A;
+    -rosa-escuro: #8E4A5C;
+    -rosa-claro: #F8E1E7;
+    -bege: #F7F2EC;
+    -dourado: #C9A45C;
+    -texto: #3F3236;
+    -texto-suave: #857377;
+    -borda: #E6D8D0;
+
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-accent: -rosa;
+    -fx-focus-color: -rosa;
+    -fx-faint-focus-color: transparent;
+}
+
+.raiz {
+    -fx-background-color: -bege;
+}
+
+/* ---------- Menu lateral ---------- */
+
+.menu-lateral {
+    -fx-background-color: -rosa;
+    -fx-padding: 20 12 16 12;
+    -fx-spacing: 4;
+}
+
+.logo-titulo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.logo-destaque {
+    -fx-font-size: 15px;
+    -fx-text-fill: white;
+}
+
+.logo-subtitulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: -rosa-claro;
+    -fx-padding: 0 0 14 0;
+}
+
+.linha-dourada {
+    -fx-background-color: -dourado;
+    -fx-min-height: 1;
+    -fx-pref-height: 1;
+    -fx-max-height: 1;
+}
+
+.menu-botao {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 9 12 9 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.menu-botao:hover {
+    -fx-background-color: -rosa-escuro;
+}
+
+.menu-botao.ativo {
+    -fx-background-color: white;
+    -fx-text-fill: -rosa-escuro;
+    -fx-font-weight: bold;
+}
+
+.menu-rodape {
+    -fx-text-fill: -rosa-claro;
+    -fx-font-size: 10px;
+}
+
+/* ---------- Barra superior ---------- */
+
+.barra-topo {
+    -fx-background-color: white;
+    -fx-padding: 14 24 14 24;
+    -fx-border-color: -borda;
+    -fx-border-width: 0 0 1 0;
+}
+
+.titulo-pagina {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rosa-escuro;
+}
+
+.subtitulo-pagina, .data-topo {
+    -fx-font-size: 12px;
+    -fx-text-fill: -texto-suave;
+}
+
+.area-conteudo {
+    -fx-padding: 18 22 18 22;
+}
+
+/* ---------- Cards ---------- */
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -borda;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+}
+
+.card-indicador {
+    -fx-padding: 14 16 14 16;
+    -fx-border-color: -borda -borda -borda -dourado;
+    -fx-border-width: 1 1 1 4;
+}
+
+.card-valor {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rosa-escuro;
+}
+
+.card-rotulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: -texto-suave;
+}
+
+.titulo-secao {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rosa-escuro;
+}
+
+.label-campo {
+    -fx-font-size: 12px;
+    -fx-text-fill: -texto;
+}
+
+.label-info {
+    -fx-font-size: 12px;
+    -fx-text-fill: -texto-suave;
+}
+
+.label-modo {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -dourado;
+}
+
+/* ---------- Botões ---------- */
+
+.button {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.botao-primario {
+    -fx-background-color: -rosa;
+    -fx-text-fill: white;
+}
+
+.botao-primario:hover {
+    -fx-background-color: -rosa-escuro;
+}
+
+.botao-secundario {
+    -fx-background-color: white;
+    -fx-border-color: -rosa;
+    -fx-text-fill: -rosa;
+}
+
+.botao-secundario:hover {
+    -fx-background-color: -rosa-claro;
+}
+
+.botao-dourado {
+    -fx-background-color: -dourado;
+    -fx-text-fill: white;
+}
+
+.botao-perigo {
+    -fx-background-color: white;
+    -fx-border-color: #B23A48;
+    -fx-text-fill: #B23A48;
+}
+
+.botao-perigo:hover {
+    -fx-background-color: #FBEAEA;
+}
+
+/* ---------- Campos ---------- */
+
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: -borda;
+    -fx-border-radius: 6;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: -rosa;
+}
+
+.date-picker .text-field {
+    -fx-border-color: transparent;
+}
+
+/* ---------- Tabelas e listas ---------- */
+
+.table-view, .list-view {
+    -fx-background-color: white;
+    -fx-border-color: -borda;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -rosa-claro;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -rosa-escuro;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 30;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #FCF9F7;
+}
+
+.table-row-cell:selected, .list-cell:filled:selected {
+    -fx-background-color: #F1CDD6;
+}
+
+.table-row-cell:selected .table-cell, .list-cell:filled:selected {
+    -fx-text-fill: -texto;
+}
+
+/* linhas de alerta (estoque baixo / vencimento) */
+.linha-alerta {
+    -fx-background-color: #FFF3DC;
+}
+
+.linha-concluida .table-cell {
+    -fx-text-fill: #4E8A5E;
+}
+
+.linha-cancelada .table-cell {
+    -fx-text-fill: #A89A9D;
+}
+
+/* ---------- Rolagem ---------- */
+
+.scroll-limpo, .scroll-limpo > .viewport {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+
+/* ---------- Vendas ---------- */
+
+.total-venda {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -rosa-escuro;
+}
+
+.erro-texto {
+    -fx-font-size: 11px;
+    -fx-text-fill: #B23A48;
+}
+
+/* ---------- Produtos: situação e dicas ---------- */
+
+.dica {
+    -fx-font-size: 11px;
+    -fx-text-fill: -texto-suave;
+    -fx-font-style: italic;
+}
+
+.situacao-ok {
+    -fx-text-fill: #4E8A5E;
+}
+
+.situacao-alerta {
+    -fx-text-fill: #B07A1E;
+    -fx-font-weight: bold;
+}
+
+.situacao-critico {
+    -fx-text-fill: #B23A48;
+    -fx-font-weight: bold;
+}

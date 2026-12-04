@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="12.0" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.ProdutoController">
+   <children>
+      <!-- Barra de ferramentas: busca e filtros à esquerda, criação à direita -->
+      <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="card">
+         <children>
+            <TextField fx:id="txtPesquisa" promptText="Buscar por nome ou marca..." HBox.hgrow="ALWAYS" />
+            <ComboBox minWidth="-Infinity" fx:id="cbFiltroCategoria" onAction="#pesquisar" prefWidth="190.0" promptText="Todas as categorias" />
+            <CheckBox fx:id="chkSomenteAlertas" mnemonicParsing="false" onAction="#pesquisar" text="Só alertas" />
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#limparFiltros" styleClass="botao-secundario" text="Limpar filtros" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#gerenciarCategorias" styleClass="botao-secundario" text="Categorias" />
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#novoProduto" styleClass="botao-primario" text="+ Novo produto" />
+         </children>
+      </HBox>
+      <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Ações sobre o produto selecionado (habilitadas só com uma linha selecionada) -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Label fx:id="lblSelecionado" styleClass="titulo-secao" text="Selecione um produto" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button minWidth="-Infinity" fx:id="btnEditar" mnemonicParsing="false" onAction="#editarProduto" styleClass="botao-secundario" text="Editar">
+                     <tooltip>
+                        <Tooltip text="Alterar os dados do produto (ou dois cliques na linha)" />
+                     </tooltip>
+                  </Button>
+                  <Button minWidth="-Infinity" fx:id="btnEstoque" mnemonicParsing="false" onAction="#ajustarEstoque" styleClass="botao-secundario" text="Ajustar estoque">
+                     <tooltip>
+                        <Tooltip text="Entrada de mercadoria ou saída (perda, uso, vencido)" />
+                     </tooltip>
+                  </Button>
+                  <Button minWidth="-Infinity" fx:id="btnPreco" mnemonicParsing="false" onAction="#alterarPreco" styleClass="botao-secundario" text="Alterar preço" />
+                  <Button minWidth="-Infinity" fx:id="btnVenda" mnemonicParsing="false" onAction="#registrarVenda" styleClass="botao-dourado" text="Registrar venda" />
+                  <Button minWidth="-Infinity" fx:id="btnExcluir" mnemonicParsing="false" onAction="#excluirProduto" styleClass="botao-perigo" text="Excluir" />
+               </children>
+            </HBox>
+            <TableView fx:id="tabela" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colNome" prefWidth="200.0" text="Produto" />
+                  <TableColumn fx:id="colCategoria" prefWidth="120.0" text="Categoria" />
+                  <TableColumn fx:id="colMarca" prefWidth="110.0" text="Marca" />
+                  <TableColumn fx:id="colPrecoVenda" prefWidth="90.0" text="Preço" />
+                  <TableColumn fx:id="colEstoque" prefWidth="70.0" text="Estoque" />
+                  <TableColumn fx:id="colMinimo" prefWidth="70.0" text="Mínimo" />
+                  <TableColumn fx:id="colValidade" prefWidth="90.0" text="Validade" />
+                  <TableColumn fx:id="colSituacao" prefWidth="120.0" text="Situação" />
+               </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="8.0">
+               <children>
+                  <Label fx:id="lblTotal" styleClass="label-info" text="0 produto(s)" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label styleClass="dica" text="Dica: dois cliques editam • botão direito mostra as ações • Delete exclui" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</VBox>

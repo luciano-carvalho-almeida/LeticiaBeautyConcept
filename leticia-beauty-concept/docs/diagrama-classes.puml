@@ -1,0 +1,118 @@
+@startuml
+' Letícia Beauty Concept - diagrama de classes (gerar PNG com o plugin PlantUML do IntelliJ)
+skinparam classAttributeIconSize 0
+
+abstract class EntidadeBase {
+  - Long id
+  + isNova() : boolean
+}
+abstract class Pessoa <<@Entity SINGLE_TABLE>> {
+  - String nome
+  - String cpf
+  - String telefone
+  - String email
+  - LocalDate dataCadastro
+  + {abstract} getTipo() : String
+}
+class Cliente <<CLIENTE>> {
+  - String endereco
+  + getTipo() : String
+}
+class Profissional <<PROFISSIONAL>> {
+  - String especialidade
+  - boolean ativo
+  + getTipo() : String
+}
+class Categoria {
+  - String nome
+}
+class Produto {
+  - String nome
+  - String marca
+  - BigDecimal precoCusto
+  - BigDecimal precoVenda
+  - int quantidadeEstoque
+  - int estoqueMinimo
+  - LocalDate dataValidade
+  + isEstoqueBaixo() : boolean
+  + isProximoDoVencimento(int) : boolean
+  + baixarEstoque(int)
+}
+class Servico {
+  - String nome
+  - BigDecimal valor
+  - int duracaoMinutos
+  - boolean ativo
+}
+class Agendamento {
+  - LocalDateTime dataHora
+  - StatusAgendamento status
+  - String observacao
+  + conflitaCom(LocalDateTime, LocalDateTime) : boolean
+  + getFim() : LocalDateTime
+  + concluir()
+  + cancelar()
+}
+class Venda {
+  - LocalDateTime dataHora
+  - FormaPagamento formaPagamento
+  - BigDecimal desconto
+  - BigDecimal total
+  + adicionarItem(Produto, int)
+  + aplicarDesconto(BigDecimal)
+  + getSubtotal() : BigDecimal
+}
+class ItemVenda {
+  - int quantidade
+  - BigDecimal precoUnitario
+  + getSubtotal() : BigDecimal
+}
+enum FormaPagamento {
+  DINHEIRO
+  PIX
+  CARTAO_CREDITO
+  CARTAO_DEBITO
+}
+enum StatusAgendamento {
+  AGENDADO
+  CONCLUIDO
+  CANCELADO
+}
+
+EntidadeBase <|-- Pessoa
+EntidadeBase <|-- Categoria
+EntidadeBase <|-- Produto
+EntidadeBase <|-- Servico
+EntidadeBase <|-- Agendamento
+EntidadeBase <|-- Venda
+EntidadeBase <|-- ItemVenda
+Pessoa <|-- Cliente
+Pessoa <|-- Profissional
+
+Categoria "1" -- "N" Produto
+Cliente "1" -- "N" Agendamento
+Profissional "1" -- "N" Agendamento
+Servico "1" -- "N" Agendamento
+Agendamento --> StatusAgendamento
+Cliente "0..1" -- "N" Venda
+Venda "1" *-- "N" ItemVenda
+Produto "1" -- "N" ItemVenda
+Venda --> FormaPagamento
+
+interface Repositorio<T>
+abstract class RepositorioJpa<T>
+abstract class PessoaRepositorio<T>
+Repositorio <|.. RepositorioJpa
+RepositorioJpa <|-- PessoaRepositorio
+RepositorioJpa <|-- CategoriaRepository
+RepositorioJpa <|-- ProdutoRepository
+RepositorioJpa <|-- ServicoRepository
+RepositorioJpa <|-- AgendamentoRepository
+RepositorioJpa <|-- VendaRepository
+PessoaRepositorio <|-- ClienteRepository
+PessoaRepositorio <|-- ProfissionalRepository
+
+abstract class PessoaService<T>
+PessoaService <|-- ClienteService
+PessoaService <|-- ProfissionalService
+@enduml

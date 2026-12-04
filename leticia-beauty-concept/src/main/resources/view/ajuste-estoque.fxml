@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="380.0" spacing="10.0" styleClass="raiz" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.AjusteEstoqueController">
+   <padding>
+      <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+   </padding>
+   <children>
+      <Label styleClass="titulo-secao" text="Ajustar estoque" />
+      <VBox spacing="8.0" styleClass="card">
+         <children>
+            <Label fx:id="lblProduto" styleClass="label-campo" text="Produto" wrapText="true" />
+            <Label fx:id="lblEstoqueAtual" styleClass="label-info" text="Estoque atual: 0" />
+            <HBox spacing="18.0">
+               <children>
+                  <RadioButton fx:id="rbEntrada" mnemonicParsing="false" selected="true" text="Entrada (chegou mercadoria)">
+                     <toggleGroup>
+                        <ToggleGroup fx:id="grupoTipo" />
+                     </toggleGroup>
+                  </RadioButton>
+                  <RadioButton fx:id="rbSaida" mnemonicParsing="false" text="Saída (perda/uso)" toggleGroup="$grupoTipo" />
+               </children>
+            </HBox>
+            <Label styleClass="label-campo" text="Quantidade *" />
+            <TextField fx:id="txtQuantidade" promptText="0" />
+            <Label fx:id="lblPrevisao" styleClass="label-modo" text=" " />
+         </children>
+      </VBox>
+      <HBox spacing="8.0">
+         <children>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" cancelButton="true" mnemonicParsing="false" onAction="#cancelar" styleClass="botao-secundario" text="Cancelar" />
+            <Button minWidth="-Infinity" defaultButton="true" mnemonicParsing="false" onAction="#confirmar" styleClass="botao-primario" text="Confirmar" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

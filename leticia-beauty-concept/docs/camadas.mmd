@@ -1,0 +1,8 @@
+flowchart LR
+    V["VIEW<br/>FXML + CSS<br/>(Scene Builder)"] --> C["CONTROLLER<br/>ClienteController, AgendamentoController..."]
+    C --> S["SERVICE<br/>regras de negócio e validações"]
+    S --> R["REPOSITORY<br/>JPA / JPQL"]
+    R --> DB[("PostgreSQL<br/>bellagestao")]
+    S -. usa .-> M["MODEL<br/>entidades JPA"]
+    R -. usa .-> M
+    CFG["CONFIG<br/>JPAUtil, DatabaseConfig"] --> R

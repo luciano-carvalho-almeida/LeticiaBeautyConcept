@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="440.0" spacing="10.0" styleClass="raiz" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.ProfissionalFormController">
+   <padding>
+      <Insets bottom="18.0" left="18.0" right="18.0" top="18.0" />
+   </padding>
+   <children>
+      <Label fx:id="lblTitulo" styleClass="titulo-secao" text="Nova profissional" />
+      <VBox spacing="6.0" styleClass="card">
+         <children>
+               <Label styleClass="label-campo" text="Nome completo *" />
+               <TextField fx:id="txtNome" />
+               <HBox spacing="10.0">
+                  <children>
+                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <children>
+                        <Label styleClass="label-campo" text="CPF *" />
+                        <TextField fx:id="txtCpf" promptText="000.000.000-00" />
+                        </children>
+                     </VBox>
+                     <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                        <children>
+                        <Label styleClass="label-campo" text="Telefone" />
+                        <TextField fx:id="txtTelefone" />
+                        </children>
+                     </VBox>
+                  </children>
+               </HBox>
+               <Label styleClass="label-campo" text="E-mail" />
+               <TextField fx:id="txtEmail" />
+               <Label styleClass="label-campo" text="Especialidade *" />
+               <TextField fx:id="txtEspecialidade" promptText="Ex.: Esteticista, Designer de sobrancelhas" />
+               <CheckBox fx:id="chkAtivo" mnemonicParsing="false" text="Ativa (aparece na agenda)" />
+         </children>
+      </VBox>
+      <HBox alignment="CENTER_LEFT" spacing="8.0">
+         <children>
+            <Label styleClass="label-info" text="* campos obrigatórios" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" cancelButton="true" mnemonicParsing="false" onAction="#cancelar" styleClass="botao-secundario" text="Cancelar" />
+            <Button minWidth="-Infinity" defaultButton="true" mnemonicParsing="false" onAction="#salvar" styleClass="botao-primario" text="Salvar" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

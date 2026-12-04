@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14.0" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.DashboardController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <children>
+            <Label fx:id="lblSaudacao" styleClass="titulo-secao" text="Olá!" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#gerarRelatorioProdutos" styleClass="botao-dourado" text="Relatório de produtos (PDF)" />
+            <Button minWidth="-Infinity" mnemonicParsing="false" onAction="#atualizar" styleClass="botao-secundario" text="Atualizar" />
+         </children>
+      </HBox>
+      <GridPane hgap="12.0">
+         <columnConstraints>
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66" />
+            <ColumnConstraints hgrow="ALWAYS" percentWidth="16.66" />
+         </columnConstraints>
+         <children>
+                  <VBox spacing="2.0" styleClass="card,card-indicador" GridPane.columnIndex="0">
+                     <children>
+                        <Label fx:id="lblClientes" styleClass="card-valor" text="0" />
+                        <Label styleClass="card-rotulo" text="Clientes cadastrados" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="card,card-indicador" GridPane.columnIndex="1">
+                     <children>
+                        <Label fx:id="lblProdutos" styleClass="card-valor" text="0" />
+                        <Label styleClass="card-rotulo" text="Produtos cadastrados" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="card,card-indicador" GridPane.columnIndex="2">
+                     <children>
+                        <Label fx:id="lblEstoqueBaixo" styleClass="card-valor" text="0" />
+                        <Label styleClass="card-rotulo" text="Produtos com estoque baixo" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="card,card-indicador" GridPane.columnIndex="3">
+                     <children>
+                        <Label fx:id="lblServicos" styleClass="card-valor" text="0" />
+                        <Label styleClass="card-rotulo" text="Serviços oferecidos" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="card,card-indicador" GridPane.columnIndex="4">
+                     <children>
+                        <Label fx:id="lblAgendamentos" styleClass="card-valor" text="0" />
+                        <Label styleClass="card-rotulo" text="Agendamentos marcados" wrapText="true" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="2.0" styleClass="card,card-indicador" GridPane.columnIndex="5">
+                     <children>
+                        <Label fx:id="lblVendasMes" styleClass="card-valor" text="0" />
+                        <Label styleClass="card-rotulo" text="Vendas no mês (valor e qtd.)" wrapText="true" />
+                     </children>
+                  </VBox>
+         </children>
+      </GridPane>
+      <HBox spacing="14.0" VBox.vgrow="ALWAYS">
+         <children>
+            <VBox spacing="8.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="titulo-secao" text="Próximos agendamentos" />
+                  <TableView fx:id="tabelaAgenda" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colAgData" prefWidth="120.0" text="Data/hora" />
+                        <TableColumn fx:id="colAgCliente" prefWidth="150.0" text="Cliente" />
+                        <TableColumn fx:id="colAgServico" prefWidth="150.0" text="Serviço" />
+                        <TableColumn fx:id="colAgProfissional" prefWidth="120.0" text="Profissional" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+            <VBox spacing="8.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label styleClass="titulo-secao" text="Produtos com estoque baixo" />
+                  <TableView fx:id="tabelaEstoque" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colEstProduto" prefWidth="160.0" text="Produto" />
+                        <TableColumn fx:id="colEstCategoria" prefWidth="110.0" text="Categoria" />
+                        <TableColumn fx:id="colEstQuantidade" prefWidth="60.0" text="Atual" />
+                        <TableColumn fx:id="colEstMinimo" prefWidth="60.0" text="Mínimo" />
+                     </columns>
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                     </columnResizePolicy>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

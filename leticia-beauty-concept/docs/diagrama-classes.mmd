@@ -1,0 +1,123 @@
+classDiagram
+    direction TB
+
+    class EntidadeBase {
+        <<abstract>>
+        -Long id
+        +isNova() boolean
+        +equals(Object) boolean
+    }
+    class Pessoa {
+        <<abstract>>
+        %% @Entity @Inheritance(SINGLE_TABLE)
+        -String nome
+        -String cpf
+        -String telefone
+        -String email
+        -LocalDate dataCadastro
+        +getTipo()* String
+    }
+    class Cliente {
+        -String endereco
+        +getTipo() String
+    }
+    class Profissional {
+        -String especialidade
+        -boolean ativo
+        +getTipo() String
+    }
+    class Categoria {
+        -String nome
+    }
+    class Produto {
+        -String nome
+        -String marca
+        -String descricao
+        -BigDecimal precoCusto
+        -BigDecimal precoVenda
+        -int quantidadeEstoque
+        -int estoqueMinimo
+        -LocalDate dataValidade
+        +isEstoqueBaixo() boolean
+        +isProximoDoVencimento(int) boolean
+        +baixarEstoque(int)
+    }
+    class Servico {
+        -String nome
+        -String descricao
+        -BigDecimal valor
+        -int duracaoMinutos
+        -boolean ativo
+    }
+    class Agendamento {
+        -LocalDateTime dataHora
+        -StatusAgendamento status
+        -String observacao
+        +getFim() LocalDateTime
+        +conflitaCom(inicio, fim) boolean
+        +concluir()
+        +cancelar()
+    }
+    class Venda {
+        -LocalDateTime dataHora
+        -FormaPagamento formaPagamento
+        -BigDecimal desconto
+        -BigDecimal total
+        +adicionarItem(Produto, int)
+        +removerItem(ItemVenda)
+        +aplicarDesconto(BigDecimal)
+        +getSubtotal() BigDecimal
+    }
+    class ItemVenda {
+        -int quantidade
+        -BigDecimal precoUnitario
+        +getSubtotal() BigDecimal
+    }
+    class FormaPagamento {
+        <<enumeration>>
+        DINHEIRO
+        PIX
+        CARTAO_CREDITO
+        CARTAO_DEBITO
+    }
+    class StatusAgendamento {
+        <<enumeration>>
+        AGENDADO
+        CONCLUIDO
+        CANCELADO
+    }
+    class Repositorio~T~ {
+        <<interface>>
+        +salvar(T) T
+        +remover(Long)
+        +buscarPorId(Long) Optional~T~
+        +listarTodos() List~T~
+        +contar() long
+    }
+    class RepositorioJpa~T~ {
+        <<abstract>>
+        #consultar(funcao) R
+        #emTransacao(funcao) R
+    }
+
+    EntidadeBase <|-- Pessoa
+    Pessoa <|-- Cliente
+    Pessoa <|-- Profissional
+    EntidadeBase <|-- Categoria
+    EntidadeBase <|-- Produto
+    EntidadeBase <|-- Servico
+    EntidadeBase <|-- Agendamento
+    EntidadeBase <|-- Venda
+    EntidadeBase <|-- ItemVenda
+    Repositorio <|.. RepositorioJpa
+
+    Categoria "1" --> "0..*" Produto : classifica
+    Cliente "1" --> "0..*" Agendamento : marca
+    Profissional "1" --> "0..*" Agendamento : atende
+    Servico "1" --> "0..*" Agendamento : refere-se
+    Agendamento --> StatusAgendamento
+    Cliente "0..1" --> "0..*" Venda : compra
+    Venda "1" *-- "1..*" ItemVenda : itens
+    Produto "1" --> "0..*" ItemVenda
+    Venda --> FormaPagamento
+    note for Pessoa "@Entity @Inheritance(SINGLE_TABLE)<br/>tabela pessoa, coluna tipo = CLIENTE | PROFISSIONAL"
