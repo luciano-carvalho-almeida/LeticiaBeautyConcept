@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="460.0" prefWidth="420.0" spacing="10.0" styleClass="raiz" stylesheets="@../css/estilo.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="br.com.bellagestao.controller.CategoriaController">
+   <padding>
+      <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+   </padding>
+   <children>
+      <Label text="Categorias de produtos" styleClass="titulo-secao" />
+      <Label styleClass="label-info" text="Ex.: Cremes, Hidratantes, Protetores solares, Séruns, Máscaras faciais" wrapText="true" />
+      <Label styleClass="label-campo" text="Nome da categoria *" />
+      <HBox spacing="8.0">
+         <children>
+            <TextField fx:id="txtNome" onAction="#salvar" HBox.hgrow="ALWAYS" />
+            <Button minWidth="-Infinity" styleClass="botao-primario" mnemonicParsing="false" onAction="#salvar" text="Salvar" />
+         </children>
+      </HBox>
+      <ListView fx:id="lista" VBox.vgrow="ALWAYS" />
+      <HBox spacing="8.0">
+         <children>
+            <Button minWidth="-Infinity" styleClass="botao-secundario" mnemonicParsing="false" onAction="#novo" text="Nova" />
+            <Button minWidth="-Infinity" styleClass="botao-perigo" mnemonicParsing="false" onAction="#excluir" text="Excluir" />
+            <Label fx:id="lblModo" text="NOVA CATEGORIA" styleClass="label-modo" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
