@@ -1,9 +1,7 @@
 package br.com.bellagestao.controller;
 
-import br.com.bellagestao.model.FormaPagamento;
-import br.com.bellagestao.model.ItemVenda;
-import br.com.bellagestao.model.Produto;
-import br.com.bellagestao.model.Venda;
+import br.com.bellagestao.model.*;
+import br.com.bellagestao.service.ClienteService;
 import br.com.bellagestao.service.Conversor;
 import br.com.bellagestao.service.ProdutoService;
 import br.com.bellagestao.service.VendaService;

@@ -1,7 +1,9 @@
 package br.com.bellagestao.service;
 
+import br.com.bellagestao.model.Categoria;
 import br.com.bellagestao.model.Profissional;
 import br.com.bellagestao.model.Servico;
+import br.com.bellagestao.repository.CategoriaRepository;
 import br.com.bellagestao.repository.ProfissionalRepository;
 import br.com.bellagestao.repository.ServicoRepository;
 import org.slf4j.Logger;

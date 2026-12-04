@@ -1,9 +1,6 @@
 package br.com.bellagestao.repository;
 
-import br.com.bellagestao.model.ItemVenda;
-import br.com.bellagestao.model.NegocioException;
-import br.com.bellagestao.model.Produto;
-import br.com.bellagestao.model.Venda;
+import br.com.bellagestao.model.*;
 import jakarta.persistence.LockModeType;
 
 import java.math.BigDecimal;

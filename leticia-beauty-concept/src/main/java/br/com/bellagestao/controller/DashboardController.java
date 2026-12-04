@@ -1,5 +1,6 @@
 package br.com.bellagestao.controller;
 
+import br.com.bellagestao.model.Agendamento;
 import br.com.bellagestao.util.Formatador;
 import br.com.bellagestao.model.Produto;
 import br.com.bellagestao.service.DashboardService;

@@ -1,6 +1,8 @@
 package br.com.bellagestao.controller;
 
+import br.com.bellagestao.model.Categoria;
 import br.com.bellagestao.model.Produto;
+import br.com.bellagestao.service.CategoriaService;
 import br.com.bellagestao.service.ProdutoService;
 import br.com.bellagestao.util.Formatador;
 import javafx.collections.FXCollections;

@@ -1,5 +1,6 @@
 package br.com.bellagestao.service;
 
+import br.com.bellagestao.model.Cliente;
 import br.com.bellagestao.model.FormaPagamento;
 import br.com.bellagestao.model.NegocioException;
 import br.com.bellagestao.model.Venda;

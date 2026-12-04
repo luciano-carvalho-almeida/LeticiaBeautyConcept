@@ -1,9 +1,6 @@
 package br.com.bellagestao.service;
 
-import br.com.bellagestao.model.NegocioException;
-import br.com.bellagestao.model.Produto;
-import br.com.bellagestao.model.StatusAgendamento;
-import br.com.bellagestao.model.Venda;
+import br.com.bellagestao.model.*;
 import br.com.bellagestao.util.Formatador;
 import com.lowagie.text.Document;
 import com.lowagie.text.Element;

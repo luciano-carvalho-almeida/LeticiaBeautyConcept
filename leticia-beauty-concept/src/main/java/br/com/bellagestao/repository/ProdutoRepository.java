@@ -1,5 +1,6 @@
 package br.com.bellagestao.repository;
 
+import br.com.bellagestao.model.Categoria;
 import br.com.bellagestao.model.NegocioException;
 import br.com.bellagestao.model.Produto;
 import jakarta.persistence.LockModeType;

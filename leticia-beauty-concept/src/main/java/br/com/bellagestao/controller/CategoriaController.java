@@ -1,5 +1,7 @@
 package br.com.bellagestao.controller;
 
+import br.com.bellagestao.model.Categoria;
+import br.com.bellagestao.service.CategoriaService;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

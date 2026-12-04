@@ -1,5 +1,6 @@
 package br.com.bellagestao.service;
 
+import br.com.bellagestao.model.Agendamento;
 import br.com.bellagestao.model.Produto;
 
 import java.math.BigDecimal;

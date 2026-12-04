@@ -1,5 +1,7 @@
 package br.com.bellagestao.controller;
 
+import br.com.bellagestao.model.Cliente;
+import br.com.bellagestao.service.ClienteService;
 import br.com.bellagestao.util.Formatador;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
